@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vantage Digital — SEO, Google Ads &amp; Meta Ads That Perform</title>
+<meta name="description" content="Vantage Digital runs SEO, Google Ads and Meta Ads campaigns for growing businesses. Book a free audit call or WhatsApp us at 9450824050.">
+<style>
+  /* ===================== TOKENS ===================== */
+  :root{
+    --ink:#0A0E17;
+    --panel:#121826;
+    --panel-2:#182135;
+    --line:#232D42;
+    --paper:#EDEFF6;
+    --muted:#8891A7;
+    --lime:#C6FF5E;
+    --lime-dim:#8FCB2E;
+    --coral:#FF5F6D;
+    --sky:#5EC8FF;
+    --radius:14px;
+    --maxw:1180px;
+    --display:"Space Grotesk", "Segoe UI", sans-serif;
+    --body:"Inter", "Segoe UI", sans-serif;
+    --mono:"JetBrains Mono", "Courier New", monospace;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit; cursor:pointer;}
+  :focus-visible{outline:2px solid var(--lime); outline-offset:3px;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  section{position:relative;}
+
+  h1,h2,h3,h4{font-family:var(--display); font-weight:600; letter-spacing:-0.01em; color:#fff;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--lime); display:inline-flex; align-items:center; gap:8px; margin-bottom:14px;
+  }
+  .eyebrow::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--lime); box-shadow:0 0 0 4px rgba(198,255,94,0.16);}
+
+  /* background grid texture */
+  .grid-bg{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
+    pointer-events:none;
+  }
+
+  /* ===================== NAV ===================== */
+  header{
+    position:sticky; top:0; z-index:200;
+    background:rgba(10,14,23,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:76px;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:19px; color:#fff;}
+  .logo .mark{
+    width:32px; height:32px; border-radius:8px;
+    background:linear-gradient(135deg, var(--lime), var(--sky));
+    display:flex; align-items:center; justify-content:center;
+    color:#0A0E17; font-family:var(--mono); font-weight:700; font-size:15px;
+  }
+  .nav-links{display:flex; align-items:center; gap:34px;}
+  .nav-links a{font-size:14.5px; color:var(--muted); transition:color .2s;}
+  .nav-links a:hover{color:#fff;}
+  .nav-cta{display:flex; align-items:center; gap:14px;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 22px; border-radius:999px; font-size:14px; font-weight:600;
+    border:1px solid transparent; transition:transform .18s ease, background .2s, border-color .2s;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--lime); color:#0A0E17;}
+  .btn-primary:hover{transform:translateY(-2px); background:#d4ff85;}
+  .btn-ghost{border-color:var(--line); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--lime); color:var(--lime);}
+  .btn-sm{padding:9px 16px; font-size:13px;}
+
+  .menu-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; padding:8px;}
+  .menu-toggle span{width:22px; height:2px; background:#fff; border-radius:2px;}
+
+  /* ===================== HERO ===================== */
+  .hero{padding:96px 0 70px; overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:60px; align-items:center;}
+  .hero h1{font-size:clamp(34px, 5vw, 58px); line-height:1.05; color:#fff;}
+  .hero h1 .hl{color:var(--lime);}
+  .hero p.lead{margin-top:20px; font-size:17px; color:var(--muted); max-width:480px;}
+  .hero-actions{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .hero-trust{display:flex; gap:28px; margin-top:44px; flex-wrap:wrap;}
+  .hero-trust div{font-family:var(--mono);}
+  .hero-trust .num{font-size:26px; color:#fff; font-weight:700;}
+  .hero-trust .lbl{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em;}
+
+  /* dashboard signature card */
+  .dash{
+    background:var(--panel); border:1px solid var(--line); border-radius:20px;
+    padding:22px; box-shadow:0 30px 80px -30px rgba(0,0,0,0.7);
+    position:relative;
+  }
+  .dash-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+  .dash-head .dot-row{display:flex; gap:6px;}
+  .dash-head .dot-row span{width:9px; height:9px; border-radius:50%; background:var(--line);}
+  .dash-title{font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.06em;}
+  .dash-chart{
+    height:150px; display:flex; align-items:flex-end; gap:6px; padding:10px 4px;
+    border-bottom:1px dashed var(--line); margin-bottom:16px;
+  }
+  .dash-chart i{
+    flex:1; background:linear-gradient(180deg, var(--lime), rgba(198,255,94,0.15));
+    border-radius:4px 4px 0 0; opacity:0.9; transform-origin:bottom; transform:scaleY(0);
+    animation:rise .9s ease forwards;
+  }
+  @keyframes rise{to{transform:scaleY(1);}}
+  .dash-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+  .dash-stats .cell{background:var(--panel-2); border:1px solid var(--line); border-radius:10px; padding:12px;}
+  .dash-stats .cell .k{font-family:var(--mono); font-size:11px; color:var(--muted); text-transform:uppercase;}
+  .dash-stats .cell .v{font-family:var(--mono); font-size:19px; color:var(--lime); font-weight:700; margin-top:4px;}
+  .dash-badge{
+    position:absolute; top:-14px; right:22px; background:var(--coral); color:#fff;
+    font-family:var(--mono); font-size:11px; padding:6px 12px; border-radius:999px; font-weight:700;
+    box-shadow:0 8px 20px -6px rgba(255,95,109,0.6);
+  }
+
+  /* ===================== MARQUEE ===================== */
+  .marquee{border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--panel); overflow:hidden; padding:16px 0;}
+  .marquee-track{display:flex; gap:56px; width:max-content; animation:scroll 26s linear infinite;}
+  .marquee-track span{font-family:var(--mono); font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; white-space:nowrap;}
+  @keyframes scroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  /* ===================== SECTION HEAD ===================== */
+  .sec{padding:100px 0;}
+  .sec-head{max-width:620px; margin-bottom:56px;}
+  .sec-head h2{font-size:clamp(28px,3.6vw,40px);}
+  .sec-head p{color:var(--muted); margin-top:14px; font-size:16px;}
+
+  /* ===================== SERVICES ===================== */
+  .services-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;}
+  .svc-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:30px 26px; transition:transform .25s ease, border-color .25s ease;
+    display:flex; flex-direction:column; gap:16px; position:relative; overflow:hidden;
+  }
+  .svc-card:hover{transform:translateY(-6px); border-color:var(--accent);}
+  .svc-card .icon{
+    width:46px; height:46px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+    background:var(--panel-2); border:1px solid var(--line);
+  }
+  .svc-card .icon svg{width:22px; height:22px;}
+  .svc-card h3{font-size:20px; color:#fff;}
+  .svc-card p{color:var(--muted); font-size:14.5px;}
+  .svc-card .tag{
+    font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent); position:absolute; top:26px; right:26px;
+  }
+  .svc-card ul{margin-top:auto; display:flex; flex-direction:column; gap:8px; padding-top:6px; border-top:1px solid var(--line);}
+  .svc-card ul li{font-size:13.5px; color:var(--paper); display:flex; gap:8px; align-items:flex-start;}
+  .svc-card ul li::before{content:"↗"; color:var(--accent); font-weight:700;}
+  .svc-card.seo{--accent:var(--lime);}
+  .svc-card.gads{--accent:var(--sky);}
+  .svc-card.meta{--accent:var(--coral);}
+
+  /* ===================== PROCESS ===================== */
+  .process{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .steps{display:grid; grid-template-columns:repeat(5,1fr); gap:0; position:relative;}
+  .steps::before{content:""; position:absolute; top:22px; left:0; right:0; height:1px; background:var(--line);}
+  .step{position:relative; padding:0 16px 0 0;}
+  .step .n{
+    width:44px; height:44px; border-radius:50%; background:var(--ink); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-family:var(--mono); color:var(--lime);
+    font-weight:700; margin-bottom:18px; position:relative; z-index:2;
+  }
+  .step h4{font-size:15.5px; color:#fff; margin-bottom:8px;}
+  .step p{font-size:13.5px; color:var(--muted);}
+
+  /* ===================== PRICING ===================== */
+  .pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .price-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:30px 26px;
+    display:flex; flex-direction:column;
+  }
+  .price-card.featured{border-color:var(--lime); background:linear-gradient(180deg, rgba(198,255,94,0.06), var(--panel) 40%); position:relative;}
+  .price-card.featured::before{
+    content:"MOST BOOKED"; position:absolute; top:-13px; left:26px; background:var(--lime); color:#0A0E17;
+    font-family:var(--mono); font-size:10.5px; font-weight:700; padding:5px 10px; border-radius:6px; letter-spacing:.06em;
+  }
+  .price-card h3{font-size:18px; color:#fff;}
+  .price-card .price{font-family:var(--mono); font-size:34px; color:var(--lime); margin:14px 0 4px; font-weight:700;}
+  .price-card .price span{font-size:13px; color:var(--muted); font-weight:400;}
+  .price-card .desc{font-size:13.5px; color:var(--muted); margin-bottom:20px;}
+  .price-card ul{display:flex; flex-direction:column; gap:10px; margin-bottom:26px;}
+  .price-card ul li{font-size:14px; display:flex; gap:9px; align-items:flex-start;}
+  .price-card ul li::before{content:"✓"; color:var(--lime); font-weight:700;}
+  .price-card .btn{margin-top:auto;}
+
+  /* ===================== TESTIMONIALS ===================== */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .testi{background:var(--panel-2); border:1px solid var(--line); border-radius:var(--radius); padding:26px;}
+  .testi .stars{color:var(--lime); font-size:14px; letter-spacing:2px; margin-bottom:14px;}
+  .testi p{font-size:14.5px; color:var(--paper); margin-bottom:18px;}
+  .testi .who{display:flex; align-items:center; gap:12px;}
+  .testi .avatar{
+    width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,var(--lime),var(--sky));
+    display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:700; color:#0A0E17; font-size:13px;
+  }
+  .testi .who .name{font-size:14px; color:#fff; font-weight:600;}
+  .testi .who .role{font-size:12px; color:var(--muted);}
+
+  /* ===================== CONTACT ===================== */
+  .contact{background:var(--panel); border-top:1px solid var(--line);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:start;}
+  .contact-info h2{font-size:clamp(26px,3.4vw,36px); margin-bottom:16px;}
+  .contact-info p{color:var(--muted); margin-bottom:26px; max-width:420px;}
+  .contact-links{display:flex; flex-direction:column; gap:14px;}
+  .contact-link{
+    display:flex; align-items:center; gap:14px; background:var(--panel-2); border:1px solid var(--line);
+    border-radius:12px; padding:16px 18px; transition:border-color .2s, transform .2s;
+  }
+  .contact-link:hover{border-color:var(--lime); transform:translateX(4px);}
+  .contact-link .ic{
+    width:38px; height:38px; border-radius:9px; background:var(--ink); display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .contact-link .ic svg{width:18px; height:18px; color:var(--lime);}
+  .contact-link .txt .t1{font-size:13px; color:var(--muted);}
+  .contact-link .txt .t2{font-size:15px; color:#fff; font-family:var(--mono); font-weight:600;}
+
+  form.card{
+    background:var(--panel-2); border:1px solid var(--line); border-radius:var(--radius); padding:30px;
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .field label{font-size:12.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:7px; display:block;}
+  .field input, .field select, .field textarea{
+    width:100%; background:var(--ink); border:1px solid var(--line); border-radius:9px; padding:12px 14px;
+    color:#fff; font-family:var(--body); font-size:14.5px; transition:border-color .2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--lime);}
+  .field textarea{resize:vertical; min-height:90px;}
+  form.card .btn{width:100%; margin-top:6px;}
+  .form-note{font-size:12px; color:var(--muted); text-align:center;}
+
+  /* ===================== FOOTER ===================== */
+  footer{padding:44px 0; border-top:1px solid var(--line);}
+  .foot-grid{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  .foot-grid p{font-size:13px; color:var(--muted);}
+  .foot-links{display:flex; gap:22px;}
+  .foot-links a{font-size:13px; color:var(--muted); transition:color .2s;}
+  .foot-links a:hover{color:var(--lime);}
+
+  /* ===================== FLOATING WHATSAPP/CALL TOGGLE ===================== */
+  .fab-wrap{
+    position:fixed; right:24px; bottom:24px; z-index:400;
+    display:flex; flex-direction:column; align-items:flex-end; gap:12px;
+  }
+  .fab-panel{
+    display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line);
+    border-radius:999px; padding:6px; box-shadow:0 16px 40px -12px rgba(0,0,0,0.6);
+  }
+  .fab-mode-label{font-family:var(--mono); font-size:11px; color:var(--muted); padding-left:8px; white-space:nowrap;}
+  .fab-switch{
+    position:relative; width:58px; height:32px; border-radius:999px; background:var(--panel-2);
+    border:1px solid var(--line); flex-shrink:0;
+  }
+  .fab-switch input{position:absolute; inset:0; opacity:0; margin:0; cursor:pointer;}
+  .fab-switch .knob{
+    position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%;
+    background:var(--lime); display:flex; align-items:center; justify-content:center; transition:left .25s ease, background .25s;
+    pointer-events:none;
+  }
+  .fab-switch .knob svg{width:13px; height:13px; color:#0A0E17;}
+  .fab-switch input:checked ~ .knob{left:27px; background:#25D366;}
+  .fab-btn{
+    width:64px; height:64px; border-radius:50%; border:none; background:var(--lime); color:#0A0E17;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 16px 40px -10px rgba(198,255,94,0.5);
+    transition:background .25s, transform .18s;
+    position:relative;
+  }
+  .fab-btn:hover{transform:scale(1.06);}
+  .fab-btn svg{width:26px; height:26px;}
+  .fab-btn.wa-mode{background:#25D366; box-shadow:0 16px 40px -10px rgba(37,211,102,0.55);}
+  .fab-btn .pulse{
+    position:absolute; inset:0; border-radius:50%; border:2px solid currentColor; opacity:0; animation:pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse{0%{opacity:.55; transform:scale(1);} 100%{opacity:0; transform:scale(1.55);}}
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .services-grid, .pricing-grid, .testi-grid{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(5,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:760px){
+    .nav-links{position:fixed; top:76px; left:0; right:0; background:var(--ink); border-bottom:1px solid var(--line);
+      flex-direction:column; align-items:flex-start; padding:18px 28px; gap:18px; transform:translateY(-130%); transition:transform .3s ease; }
+    .nav-links.open{transform:translateY(0);}
+    .nav-cta .btn-ghost{display:none;}
+    .menu-toggle{display:flex;}
+    .services-grid, .pricing-grid, .testi-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr; row-gap:26px;}
+    .steps::before{display:none;}
+    .hero-trust{gap:20px;}
+    .sec{padding:70px 0;}
+    .fab-panel{padding:5px;}
+    .fab-mode-label{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="logo"><span class="mark">V</span>Vantage Digital</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Results</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+919450824050" class="btn btn-ghost btn-sm">Call Us</a>
+      <a href="#contact" class="btn btn-primary btn-sm">Get Free Audit</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="grid-bg"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">SEO · Google Ads · Meta Ads</div>
+        <h1>Growth your business can <span class="hl">see on a dashboard,</span> not just take on faith.</h1>
+        <p class="lead">Vantage Digital plans, launches and reports on SEO, Google Ads and Meta Ads campaigns for businesses that want leads — not vanity metrics.</p>
+        <div class="hero-actions">
+          <a href="https://wa.me/919450824050?text=Hi%20Vantage%20Digital%2C%20I%27d%20like%20a%20free%20marketing%20audit." target="_blank" rel="noopener" class="btn btn-primary">WhatsApp Us Now</a>
+          <a href="#pricing" class="btn btn-ghost">See Pricing</a>
+        </div>
+        <div class="hero-trust">
+          <div><div class="num">180+</div><div class="lbl">Campaigns Run</div></div>
+          <div><div class="num">3.4x</div><div class="lbl">Avg. ROAS</div></div>
+          <div><div class="num">92%</div><div class="lbl">Client Retention</div></div>
+        </div>
+      </div>
+
+      <div class="dash">
+        <div class="dash-badge">LIVE CAMPAIGN</div>
+        <div class="dash-head">
+          <span class="dash-title">CAMPAIGN_PERFORMANCE.LOG</span>
+          <div class="dot-row"><span></span><span></span><span></span></div>
+        </div>
+        <div class="dash-chart" id="chart"></div>
+        <div class="dash-stats">
+          <div class="cell"><div class="k">Clicks</div><div class="v">12.4K</div></div>
+          <div class="cell"><div class="k">CTR</div><div class="v">6.8%</div></div>
+          <div class="cell"><div class="k">Cost / Lead</div><div class="v">₹142</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">What we run</div>
+        <h2>Three channels, one accountable team.</h2>
+        <p>Pick a single channel or stack all three — every service is built to feed the same lead pipeline and report to the same dashboard.</p>
+      </div>
+      <div class="services-grid">
+
+        <div class="svc-card seo">
+          <span class="tag">Organic</span>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--lime)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3>SEO</h3>
+          <p>Technical fixes, content strategy and backlinks that move you up the results page and keep you there.</p>
+          <ul>
+            <li>Full technical &amp; on-page audit</li>
+            <li>Keyword &amp; content roadmap</li>
+            <li>Local &amp; Google Business ranking</li>
+            <li>Monthly ranking &amp; traffic reports</li>
+          </ul>
+        </div>
+
+        <div class="svc-card gads">
+          <span class="tag">Paid Search</span>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--sky)" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+          </div>
+          <h3>Google Ads</h3>
+          <p>Search, Shopping and Performance Max campaigns tuned weekly to cut wasted spend and grow qualified clicks.</p>
+          <ul>
+            <li>Keyword &amp; competitor research</li>
+            <li>Landing page conversion checks</li>
+            <li>Bid &amp; budget optimisation</li>
+            <li>Transparent spend reporting</li>
+          </ul>
+        </div>
+
+        <div class="svc-card meta">
+          <span class="tag">Social</span>
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color:var(--coral)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </div>
+          <h3>Meta Ads</h3>
+          <p>Facebook &amp; Instagram campaigns with scroll-stopping creative and audiences built from your real customers.</p>
+          <ul>
+            <li>Audience &amp; lookalike targeting</li>
+            <li>Ad creative &amp; copy testing</li>
+            <li>Pixel &amp; conversion tracking setup</li>
+            <li>Weekly creative refresh</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROCESS ===================== -->
+  <section class="sec process" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">How we work</div>
+        <h2>Five steps, every single campaign.</h2>
+        <p>The same repeatable process, whether you're starting from zero or handing us an underperforming account.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h4>Audit</h4><p>We map your current SEO, ad accounts and funnel to find what's leaking budget.</p></div>
+        <div class="step"><div class="n">02</div><h4>Strategy</h4><p>A channel plan and budget split built around your actual sales targets.</p></div>
+        <div class="step"><div class="n">03</div><h4>Launch</h4><p>Tracking, creatives and campaigns go live with clear success metrics set upfront.</p></div>
+        <div class="step"><div class="n">04</div><h4>Optimise</h4><p>Weekly bid, audience and creative adjustments based on real performance data.</p></div>
+        <div class="step"><div class="n">05</div><h4>Report</h4><p>A plain-language report every month — what worked, what changed, what's next.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRICING ===================== -->
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Packages</div>
+        <h2>Straightforward pricing, no lock-in contracts.</h2>
+        <p>Ad spend is billed separately, directly to your own Google/Meta account, so you always see exactly where it goes.</p>
+      </div>
+      <div class="pricing-grid">
+
+        <div class="price-card">
+          <h3>Starter</h3>
+          <div class="price">₹12,999<span>/month</span></div>
+          <p class="desc">One channel, done properly — best for testing a single platform.</p>
+          <ul>
+            <li>1 channel (SEO or Google or Meta)</li>
+            <li>Campaign setup &amp; tracking</li>
+            <li>Bi-weekly optimisation</li>
+            <li>Monthly report call</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost">Choose Starter</a>
+        </div>
+
+        <div class="price-card featured">
+          <h3>Growth</h3>
+          <div class="price">₹24,999<span>/month</span></div>
+          <p class="desc">Two channels working together — our most booked plan.</p>
+          <ul>
+            <li>2 channels of your choice</li>
+            <li>Landing page recommendations</li>
+            <li>Weekly optimisation</li>
+            <li>Priority WhatsApp support</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary">Choose Growth</a>
+        </div>
+
+        <div class="price-card">
+          <h3>Scale</h3>
+          <div class="price">₹42,999<span>/month</span></div>
+          <p class="desc">Full-funnel: SEO, Google Ads and Meta Ads under one team.</p>
+          <ul>
+            <li>All 3 channels combined</li>
+            <li>Dedicated account manager</li>
+            <li>Creative &amp; copy production</li>
+            <li>Bi-weekly strategy calls</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost">Choose Scale</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section class="sec" id="testimonials" style="padding-top:0;">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Client results</div>
+        <h2>What running the process actually looks like.</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi">
+          <div class="stars">★★★★★</div>
+          <p>"Our Google Ads cost per lead dropped by nearly half in the second month, and the reporting call actually explained why."</p>
+          <div class="who"><div class="avatar">RK</div><div><div class="name">Rohit K.</div><div class="role">Home Furnishings, Lucknow</div></div></div>
+        </div>
+        <div class="testi">
+          <div class="stars">★★★★★</div>
+          <p>"SEO rankings for our main keywords moved to page one within three months. Traffic and enquiries both followed."</p>
+          <div class="who"><div class="avatar">SP</div><div><div class="name">Sneha P.</div><div class="role">Clinic Owner, Kanpur</div></div></div>
+        </div>
+        <div class="testi">
+          <div class="stars">★★★★★</div>
+          <p>"The Meta Ads creative testing found a winning ad we'd never have written ourselves — it's still running today."</p>
+          <div class="who"><div class="avatar">AV</div><div><div class="name">Ankit V.</div><div class="role">D2C Founder, Delhi</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="sec contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <div class="eyebrow">Get in touch</div>
+        <h2>Tell us about your business — we'll reply the same day.</h2>
+        <p>Prefer to skip the form? Call or message us directly on WhatsApp using the button in the corner of your screen.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="tel:+919450824050">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div class="txt"><div class="t1">Call us</div><div class="t2">+91 94508 24050</div></div>
+          </a>
+          <a class="contact-link" href="https://wa.me/919450824050?text=Hi%20Vantage%20Digital%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div class="txt"><div class="t1">WhatsApp</div><div class="t2">+91 94508 24050</div></div>
+          </a>
+          <a class="contact-link" href="mailto:hello@vantagedigital.in">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
+            <div class="txt"><div class="t1">Email</div><div class="t2">hello@vantagedigital.in</div></div>
+          </a>
+        </div>
+      </div>
+
+      <form class="card" id="leadForm">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" required placeholder="e.g. Priya Sharma">
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" required placeholder="e.g. 98765 43210">
+        </div>
+        <div class="field">
+          <label for="service">Interested in</label>
+          <select id="service">
+            <option>SEO</option>
+            <option>Google Ads</option>
+            <option>Meta Ads</option>
+            <option>All three (Scale)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="msg">Tell us a bit about your business</label>
+          <textarea id="msg" placeholder="What do you sell, and what's your goal?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send via WhatsApp</button>
+        <p class="form-note">Submitting opens WhatsApp with your details pre-filled — nothing is sent without your confirmation.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <p>© 2026 Vantage Digital. All rights reserved.</p>
+    <div class="foot-links">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="tel:+919450824050">+91 94508 24050</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== FLOATING CALL / WHATSAPP TOGGLE ===================== -->
+<div class="fab-wrap">
+  <div class="fab-panel">
+    <span class="fab-mode-label" id="fabLabel">CALL MODE</span>
+    <label class="fab-switch" aria-label="Toggle between call and WhatsApp message">
+      <input type="checkbox" id="modeSwitch">
+      <span class="knob">
+        <svg id="knobIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </span>
+    </label>
+  </div>
+  <button class="fab-btn" id="fabBtn" aria-label="Call Vantage Digital">
+    <span class="pulse"></span>
+    <svg id="fabIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </button>
+</div>
+
+<script>
+  const PHONE_TEL = '+919450824050';
+  const PHONE_WA  = '919450824050';
+
+  /* ---- mobile nav ---- */
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', false);
+  }));
+
+  /* ---- hero bar chart ---- */
+  const heights = [30,45,38,60,52,74,66,88,80,100];
+  const chart = document.getElementById('chart');
+  heights.forEach((h, i) => {
+    const bar = document.createElement('i');
+    bar.style.height = h + '%';
+    bar.style.animationDelay = (i * 0.06) + 's';
+    chart.appendChild(bar);
+  });
+
+  /* ---- marquee content ---- */
+  const items = ['SEO', 'GOOGLE ADS', 'META ADS', 'LOCAL SEO', 'PERFORMANCE MAX', 'INSTAGRAM ADS', 'CONVERSION TRACKING', 'CONTENT STRATEGY'];
+  const marquee = document.getElementById('marquee');
+  for (let r = 0; r < 2; r++) {
+    items.forEach(txt => {
+      const s = document.createElement('span');
+      s.textContent = txt + ' ✦';
+      marquee.appendChild(s);
+    });
+  }
+
+  /* ---- call / whatsapp toggle FAB ---- */
+  const modeSwitch = document.getElementById('modeSwitch');
+  const fabBtn = document.getElementById('fabBtn');
+  const fabIcon = document.getElementById('fabIcon');
+  const fabLabel = document.getElementById('fabLabel');
+
+  const callIcon = '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>';
+  const waIcon   = '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>';
+
+  function applyMode() {
+    const isWa = modeSwitch.checked;
+    fabIcon.innerHTML = isWa ? waIcon : callIcon;
+    fabLabel.textContent = isWa ? 'MESSAGE MODE' : 'CALL MODE';
+    fabBtn.classList.toggle('wa-mode', isWa);
+    fabBtn.setAttribute('aria-label', isWa ? 'Message Vantage Digital on WhatsApp' : 'Call Vantage Digital');
+  }
+  modeSwitch.addEventListener('change', applyMode);
+  applyMode();
+
+  fabBtn.addEventListener('click', () => {
+    if (modeSwitch.checked) {
+      window.open('https://wa.me/' + PHONE_WA + '?text=' + encodeURIComponent('Hi Vantage Digital, I\'d like to talk about your services.'), '_blank');
+    } else {
+      window.location.href = 'tel:' + PHONE_TEL;
+    }
+  });
+
+  /* ---- lead form -> WhatsApp ---- */
+  const leadForm = document.getElementById('leadForm');
+  leadForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const msg = document.getElementById('msg').value.trim();
+
+    const text = `Hi Vantage Digital, I'm ${name} (${phone}).%0AInterested in: ${service}%0A${msg ? 'Details: ' + msg : ''}`;
+    window.open('https://wa.me/' + PHONE_WA + '?text=' + text.replace(/ /g, '%20'), '_blank');
+  });
+</script>
+
+</body>
+</html>
